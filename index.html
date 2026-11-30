@@ -7,7 +7,7 @@
   <meta name="description" content="Apps by Team Vagner." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -18,28 +18,81 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 2rem;
+      justify-content: flex-start;
+    }
+    a { color: inherit; }
+
+    /* --- Header --- */
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 2rem;
+      border-bottom: 1px solid #1a1a1a;
+      background: rgba(10, 10, 10, 0.82);
+      backdrop-filter: blur(14px);
     }
     .brand {
-      font-size: 1.1rem;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(140deg, #2a9d8f, #22c55e);
+      display: grid;
+      place-items: center;
+      color: #07100a;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand-name {
+      font-size: 0.95rem;
+      font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: #f0f0f0;
+    }
+    .site-nav {
+      display: flex;
+      gap: 1.35rem;
+      font-size: 0.85rem;
       color: #888;
-      margin-bottom: 3rem;
+    }
+    .site-nav a { text-decoration: none; }
+    .site-nav a:hover { color: #f0f0f0; text-decoration: none; }
+
+    /* --- Main --- */
+    .page {
+      flex: 1;
+      width: 100%;
+      max-width: 1000px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5rem 2rem 4rem;
     }
     h1 {
       font-size: clamp(2rem, 6vw, 3.5rem);
       font-weight: 700;
-      text-align: center;
       line-height: 1.15;
       margin-bottom: 1rem;
     }
     .subtitle {
       color: #888;
       font-size: 1.1rem;
-      text-align: center;
       margin-bottom: 3rem;
     }
     .apps {
@@ -54,6 +107,7 @@
       border-radius: 16px;
       padding: 2rem;
       width: 260px;
+      text-align: left;
       text-decoration: none;
       color: inherit;
       transition: border-color 0.2s, transform 0.2s;
@@ -61,6 +115,7 @@
     .app-card:hover {
       border-color: #444;
       transform: translateY(-2px);
+      text-decoration: none;
     }
     .app-icon {
       width: 56px;
@@ -79,30 +134,69 @@
       color: #888;
       line-height: 1.5;
     }
+
+    /* --- Footer --- */
     footer {
-      margin-top: 4rem;
+      width: 100%;
+      padding: 2rem;
+      border-top: 1px solid #1a1a1a;
       font-size: 0.8rem;
-      color: #444;
+      color: #555;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      justify-content: space-between;
+      max-width: 1000px;
+    }
+    footer a { color: #777; text-decoration: none; }
+    footer a:hover { color: #f0f0f0; text-decoration: none; }
+
+    @media (max-width: 540px) {
+      .site-head { padding: 0.9rem 1.25rem; }
+      .site-nav { gap: 0.9rem; font-size: 0.8rem; }
+      .brand-name { font-size: 0.85rem; }
+      .page { padding: 3.5rem 1.25rem 3rem; }
+      .app-card { width: 100%; max-width: 340px; }
     }
   </style>
 </head>
 <body>
-  <div class="brand">Team Vagner</div>
-  <h1>Simple apps.<br>Built to last.</h1>
-  <p class="subtitle">Useful tools for everyday life.</p>
-  <div class="apps">
-    <a href="/gpxlife/" class="app-card">
-      <img class="app-icon" src="/gpxlife/icon.png" alt="GPX Life icon" />
-      <div class="app-name">GPX Life</div>
-      <div class="app-desc">Your routes, your library. The on-device app for GPX files — offline-first, private by design.</div>
+  <header class="site-head">
+    <a class="brand" href="/" aria-label="Team Vagner home">
+      <span class="brand-mark" aria-hidden="true">TV</span>
+      <span class="brand-name">Team Vagner</span>
     </a>
-    <a href="/streaklife/" class="app-card">
-      <img class="app-icon" src="/streaklife/app-icon.png" alt="Streak Life icon" />
-      <div class="app-name">Streak Life</div>
-      <div class="app-desc">Build consistency. See the progress you've earned. Apple Health activity and everyday habits, in one clear view.</div>
-    </a>
-  </div>
-  <footer>&copy; <span id="yr"></span> Team Vagner</footer>
+    <nav class="site-nav" aria-label="Main">
+      <a href="#apps">Apps</a>
+      <a href="https://teamvagner.com/support">Support</a>
+      <a href="https://teamvagner.com/privacy-policy">Privacy</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <h1>Simple apps.<br>Built to last.</h1>
+    <p class="subtitle">Useful tools for everyday life.</p>
+    <div class="apps" id="apps">
+      <a href="/gpxlife/" class="app-card">
+        <img class="app-icon" src="/gpxlife/icon.png" alt="GPX Life icon" />
+        <div class="app-name">GPX Life</div>
+        <div class="app-desc">Your routes, your library. The on-device app for GPX files — offline-first, private by design.</div>
+      </a>
+      <a href="/streaklife/" class="app-card">
+        <img class="app-icon" src="/streaklife/app-icon.png" alt="Streak Life icon" />
+        <div class="app-name">Streak Life</div>
+        <div class="app-desc">Build consistency. See the progress you've earned. Apple Health activity and everyday habits, in one clear view.</div>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <span>&copy; <span id="yr"></span> Team Vagner</span>
+    <span>
+      <a href="https://teamvagner.com/support">Support</a> ·
+      <a href="https://teamvagner.com/privacy-policy">Privacy</a>
+    </span>
+  </footer>
   <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
